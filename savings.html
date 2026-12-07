@@ -1,0 +1,6 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>적금·복리 계산기 | 재테크 계산기</title><meta name="description" content=""><link rel="stylesheet" href="style.css"></head><body>
+<nav><a href="index.html">홈</a><a href="salary.html">실수령액</a><a href="loan.html">대출이자</a><a href="savings.html">적금·복리</a><a href="severance.html">퇴직금</a></nav>
+<h1>적금·복리 계산기</h1><label>초기 금액(원)</label><input id="p" type="number" value="0"><label>월 납입액(원)</label><input id="m" type="number" value="500000"><label>연 수익률(%)</label><input id="r" type="number" value="5" step="0.1"><label>기간(년)</label><input id="y" type="number" value="10"><button onclick="go()">계산하기</button><div id="result" hidden></div>
+<p class="note">※ 본 계산 결과는 참고용 추정치이며 실제 금액과 다를 수 있습니다. 법적·재정적 판단의 근거로 사용하지 마세요.</p>
+<script src="calc.js"></script><script>function go(){const i=val("r")/1200,n=val("y")*12;let b=val("p");for(let k=0;k<n;k++)b=b*(1+i)+val("m");const inv=val("p")+val("m")*n;const r=$("result");r.hidden=false;r.innerHTML=rows([["총 납입 원금",won(inv)],["수익",won(b-inv)],["<b>만기 금액</b>","<b>"+won(b)+"</b>"]])}</script></body></html>

@@ -1,0 +1,6 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연봉 실수령액 계산기 | 재테크 계산기</title><meta name="description" content=""><link rel="stylesheet" href="style.css"></head><body>
+<nav><a href="index.html">홈</a><a href="salary.html">실수령액</a><a href="loan.html">대출이자</a><a href="savings.html">적금·복리</a><a href="severance.html">퇴직금</a></nav>
+<h1>연봉 실수령액 계산기</h1><label>연봉(원)</label><input id="a" type="number" value="50000000"><label>부양가족 수(본인 포함)</label><input id="d" type="number" value="1" min="1"><label>월 비과세액(식대 등, 원)</label><input id="n" type="number" value="200000"><button onclick="go()">계산하기</button><div id="result" hidden></div>
+<p class="note">※ 본 계산 결과는 참고용 추정치이며 실제 금액과 다를 수 있습니다. 법적·재정적 판단의 근거로 사용하지 마세요.</p>
+<script src="calc.js"></script><script>function go(){const m=val("a")/12,nt=val("n"),t=m-nt;const p=Math.min(t,RATE.pensionCap)*RATE.pension,h=t*RATE.health,c=h*RATE.care,e=t*RATE.employ;const it=incomeTax(val("a")-nt*12,Math.max(1,val("d")))/12,lt=it*0.1;const tot=p+h+c+e+it+lt;const r=$("result");r.hidden=false;r.innerHTML=rows([["월 급여(세전)",won(m)],["국민연금",won(p)],["건강보험",won(h)],["장기요양",won(c)],["고용보험",won(e)],["소득세",won(it)],["지방소득세",won(lt)],["<b>월 실수령액</b>","<b>"+won(m-tot)+"</b>"]])}</script></body></html>

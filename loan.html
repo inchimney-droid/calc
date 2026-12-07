@@ -1,0 +1,6 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대출 이자 계산기 | 재테크 계산기</title><meta name="description" content=""><link rel="stylesheet" href="style.css"></head><body>
+<nav><a href="index.html">홈</a><a href="salary.html">실수령액</a><a href="loan.html">대출이자</a><a href="savings.html">적금·복리</a><a href="severance.html">퇴직금</a></nav>
+<h1>대출 이자 계산기</h1><label>대출 원금(원)</label><input id="p" type="number" value="100000000"><label>연 이자율(%)</label><input id="r" type="number" value="4.5" step="0.01"><label>기간(개월)</label><input id="m" type="number" value="360"><label>상환 방식</label><select id="t"><option value="e">원리금균등</option><option value="p">원금균등</option><option value="b">만기일시</option></select><button onclick="go()">계산하기</button><div id="result" hidden></div>
+<p class="note">※ 본 계산 결과는 참고용 추정치이며 실제 금액과 다를 수 있습니다. 법적·재정적 판단의 근거로 사용하지 마세요.</p>
+<script src="calc.js"></script><script>function go(){const P=val("p"),i=val("r")/1200,n=val("m"),t=$("t").value;let first,total;if(t=="e"){const pay=i?P*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1):P/n;first=pay;total=pay*n}else if(t=="p"){first=P/n+P*i;total=P*i*(n+1)/2+P}else{first=P*i;total=P*i*n+P}const r=$("result");r.hidden=false;r.innerHTML=rows([["첫 달 상환액",won(first)],["총 상환액",won(total)],["총 이자",won(total-P)]])}</script></body></html>
